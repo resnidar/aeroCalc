@@ -13,7 +13,7 @@ Site de calculateurs aéronautiques pour pilotes privés et professionnels.
 
 ## Technique
 
-- Java 21, Jakarta Servlet 6 (Jakarta EE 10), JSP, Bootstrap 4
+- Java 21, Jakarta Servlet 6 (Jakarta EE 10), JSP, CSS moderne sans framework
 - Maven : `mvn test` pour les tests, `mvn package` pour le WAR
 - Déploiement sur un serveur compatible Jakarta EE 10 (ex. Tomcat 10.1+)
 
