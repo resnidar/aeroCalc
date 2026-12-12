@@ -1,22 +1,13 @@
 package com.resnidar.aeroCalc.Servlets;
 
-import java.io.*;
-import javax.servlet.ServletException;
-import javax.servlet.http.*;
-import javax.servlet.annotation.*;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
 
-@WebServlet(name = "helloServlet", value = "/hello-servlet")
 public class IndexServlet extends HttpServlet {
-
-    public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        String message = "Hello World!";
-        request.setAttribute("test", message);
-        this.getServletContext().getRequestDispatcher("/WEB-INF/index.jsp").forward(request, response);
-    }
-
-    public void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        String message = "Hello World!";
-        request.setAttribute("test", message);
-        this.getServletContext().getRequestDispatcher("/WEB-INF/index.jsp").forward(request, response);
+    @Override protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        request.getRequestDispatcher("/WEB-INF/index.jsp").forward(request, response);
     }
 }

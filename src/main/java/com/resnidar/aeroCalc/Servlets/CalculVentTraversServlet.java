@@ -1,36 +1,30 @@
 package com.resnidar.aeroCalc.Servlets;
 
-import com.resnidar.aeroCalc.CalculVentTravers;
-
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 public class CalculVentTraversServlet extends HttpServlet {
-
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-
-        this.getServletContext().getRequestDispatcher("/WEB-INF/calculVentTravers.jsp").forward(request, response);
+    @Override protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        request.getRequestDispatcher("/WEB-INF/calculVentTravers.jsp").forward(request, response);
     }
-
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        CalculVentTravers ventTravers = new CalculVentTravers();
-
-        int directionVent = Integer.parseInt(request.getParameter("directionVent"));
-        double forceVent = Double.parseDouble(request.getParameter("forceVent"));
-        int directionAvion = Integer.parseInt(request.getParameter("directionAvion"));
-
-        double ventAvant = ventTravers.ventAvant(directionVent, forceVent, directionAvion);
-        double ventDroit = ventTravers.ventDroit(directionVent, forceVent, directionAvion);
-        double ventArriere = ventTravers.ventArriere(directionVent, forceVent,directionAvion);
-        double ventGauche = ventTravers.ventGauche(directionVent, forceVent, directionAvion);
-
-        request.setAttribute("ventAvant", ventAvant);
-        request.setAttribute("ventDroit", ventDroit);
-        request.setAttribute("ventArriere", ventArriere);
-        request.setAttribute("ventGauche", ventGauche);
-        this.getServletContext().getRequestDispatcher("/WEB-INF/calculVentTravers.jsp").forward(request, response);
+    @Override protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        try {
+            var calc = new com.resnidar.aeroCalc.CalculVentTravers();
+            double dirVent = Formulaire.nombre(request, "directionVent");
+            double force = Formulaire.nombre(request, "forceVent");
+            double dirPiste = Formulaire.nombre(request, "directionAvion");
+            double face = calc.ventDeFace(dirVent, force, dirPiste);
+            double travers = calc.ventTraversier(dirVent, force, dirPiste);
+            request.setAttribute("ventAvant", Math.max(face, 0));
+            request.setAttribute("ventArriere", Math.max(-face, 0));
+            request.setAttribute("ventDroit", Math.max(travers, 0));
+            request.setAttribute("ventGauche", Math.max(-travers, 0));
+        } catch (IllegalArgumentException e) {
+            request.setAttribute("erreur", e.getMessage());
+        }
+        request.getRequestDispatcher("/WEB-INF/calculVentTravers.jsp").forward(request, response);
     }
 }

@@ -1,13 +1,16 @@
 package com.resnidar.aeroCalc;
 
+/** Temps avant le point de début de descente (Top of Descent). */
 public class TODTemps {
-    public int todtempsMin(int altitudeActuel, int altitudeDesire, int vitesseVertical){
-        //TODO: calcul du temps a laquelle il faut commencé la descente
-        int min = (altitudeActuel - altitudeDesire) / vitesseVertical;
-        return min;
+    public long todSecondesTotales(double altitudeActuelle, double altitudeDesiree, double vitesseVerticaleFpm) {
+        if (vitesseVerticaleFpm <= 0) throw new IllegalArgumentException("La vitesse verticale doit être positive.");
+        if (altitudeActuelle <= altitudeDesiree) throw new IllegalArgumentException("L'altitude actuelle doit être supérieure à l'altitude désirée.");
+        return Math.round((altitudeActuelle - altitudeDesiree) / vitesseVerticaleFpm * 60);
     }
-    public int todtempsSec(int altitudeActuel, int altitudeDesire, int vitesseVertical){
-        int sec = (int)((altitudeActuel - altitudeDesire) / ((double)vitesseVertical/60))%60;
-        return sec;
+    public long todMinutes(double altitudeActuelle, double altitudeDesiree, double vitesseVerticaleFpm) {
+        return todSecondesTotales(altitudeActuelle, altitudeDesiree, vitesseVerticaleFpm) / 60;
+    }
+    public long todSecondes(double altitudeActuelle, double altitudeDesiree, double vitesseVerticaleFpm) {
+        return todSecondesTotales(altitudeActuelle, altitudeDesiree, vitesseVerticaleFpm) % 60;
     }
 }
