@@ -1,29 +1,23 @@
 package com.resnidar.aeroCalc.Servlets;
 
-import com.resnidar.aeroCalc.AltitudePression;
-
-import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-@WebServlet(name = "AltitudePressionServlet")
 public class AltitudePressionServlet extends HttpServlet {
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-
-        this.getServletContext().getRequestDispatcher("/WEB-INF/altitudePression.jsp").forward(request, response);
+    @Override protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        request.getRequestDispatcher("/WEB-INF/altitudePression.jsp").forward(request, response);
     }
-
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        double temperature = Integer.parseInt(request.getParameter("temperature"));
-        int pression = Integer.parseInt(request.getParameter("pression"));
-
-        AltitudePression altPress = new AltitudePression();
-        int altitudePression = altPress.altitudeDensite(pression, temperature);
-        request.setAttribute("altitude", altitudePression);
-
-        this.getServletContext().getRequestDispatcher("/WEB-INF/altitudePression.jsp").forward(request, response);
+    @Override protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        try {
+            var calc = new com.resnidar.aeroCalc.AltitudePression();
+            double altitude = calc.altitudeDensite(Formulaire.nombre(request, "pression"), Formulaire.nombre(request, "temperature"));
+            request.setAttribute("altitude", Math.round(altitude));
+        } catch (IllegalArgumentException e) {
+            request.setAttribute("erreur", e.getMessage());
+        }
+        request.getRequestDispatcher("/WEB-INF/altitudePression.jsp").forward(request, response);
     }
 }

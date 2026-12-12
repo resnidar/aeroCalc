@@ -1,17 +1,22 @@
 package com.resnidar.aeroCalc;
 
-public class Endurance implements EnduranceInterface{
+public class Endurance implements EnduranceInterface {
     @Override
-    public String tempsRestant(int carburant, int consommation) {
-        float time = 60*carburant / consommation;
-        int minute = (int)(time % 60);
-        int heure = (int)(time - minute)/60;
-        return "Temps restant: " + heure +"H et " + minute + "min";
+    public String tempsRestant(double carburant, double consommationParHeure) {
+        valider(carburant, consommationParHeure);
+        long minutesTotales = Math.round(60 * carburant / consommationParHeure);
+        return "Temps restant: " + (minutesTotales / 60) + "H et " + (minutesTotales % 60) + "min";
     }
 
     @Override
-    public int distanceRestant(int carburant, int consommation, int vitesse) {
-        int dist = (int)(carburant / consommation * vitesse);
-        return dist;
+    public double distanceRestante(double carburant, double consommationParHeure, double vitesse) {
+        valider(carburant, consommationParHeure);
+        if (vitesse < 0) throw new IllegalArgumentException("La vitesse ne peut pas être négative.");
+        return carburant / consommationParHeure * vitesse;
+    }
+
+    private void valider(double carburant, double consommation) {
+        if (carburant < 0) throw new IllegalArgumentException("Le carburant ne peut pas être négatif.");
+        if (consommation <= 0) throw new IllegalArgumentException("La consommation doit être positive.");
     }
 }

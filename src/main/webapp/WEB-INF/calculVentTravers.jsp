@@ -48,6 +48,7 @@
                         <a class="dropdown-item" href="altitudePression">altitude densité</a>
                         <a class="dropdown-item" href="calculVentTravers">Calcul vent travers</a>
                         <a class="dropdown-item" href="TODTemps">TODTemps</a>
+                        <a class="dropdown-item" href="altitudePressionB">pression / température selon altitude</a>
                     </div>
                 </li>
                 <li class="nav-item active">
@@ -58,6 +59,7 @@
                 <input class="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search">
                 <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
             </form>
+            <p class="text-danger text-center">${erreur}</p>
         </div>
     </nav>
 
